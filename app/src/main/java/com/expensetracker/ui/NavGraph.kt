@@ -1,12 +1,17 @@
 package com.expensetracker.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
@@ -30,15 +35,28 @@ fun ExpenseTrackerNavGraph() {
     val bottomItems = listOf(Screen.Dashboard, Screen.Transactions, Screen.Analytics, Screen.Settings)
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar {
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                tonalElevation = 16.dp
+            ) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDest = navBackStackEntry?.destination
                 bottomItems.forEach { screen ->
+                    val selected = currentDest?.hierarchy?.any { it.route == screen.route } == true
                     NavigationBarItem(
                         icon = { Icon(screen.icon, contentDescription = screen.label) },
                         label = { Text(screen.label) },
-                        selected = currentDest?.hierarchy?.any { it.route == screen.route } == true,
+                        selected = selected,
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
                         onClick = {
                             navController.navigate(screen.route) {
                                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -54,18 +72,34 @@ fun ExpenseTrackerNavGraph() {
             val navBackStackEntry by navController.currentBackStackEntryAsState()
             val currentRoute = navBackStackEntry?.destination?.route
             if (currentRoute in listOf(Screen.Dashboard.route, Screen.Transactions.route)) {
-                FloatingActionButton(onClick = { navController.navigate(Screen.ManualEntry.route) }) {
+                FloatingActionButton(
+                    onClick = { navController.navigate(Screen.ManualEntry.route) },
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    shape = CircleShape,
+                    elevation = FloatingActionButtonDefaults.elevation(
+                        defaultElevation = 8.dp,
+                        pressedElevation = 12.dp
+                    )
+                ) {
                     Icon(Icons.Default.Add, contentDescription = "Add transaction")
                 }
             }
         }
     ) { padding ->
-        NavHost(navController, startDestination = Screen.Dashboard.route, modifier = Modifier.padding(padding)) {
-            composable(Screen.Dashboard.route) { DashboardScreen(navController) }
-            composable(Screen.Transactions.route) { TransactionsScreen(navController) }
-            composable(Screen.Analytics.route) { AnalyticsScreen() }
-            composable(Screen.Settings.route) { SettingsScreen() }
-            composable(Screen.ManualEntry.route) { ManualEntryScreen(navController) }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(padding)
+        ) {
+            NavHost(navController, startDestination = Screen.Dashboard.route) {
+                composable(Screen.Dashboard.route) { DashboardScreen(navController) }
+                composable(Screen.Transactions.route) { TransactionsScreen(navController) }
+                composable(Screen.Analytics.route) { AnalyticsScreen() }
+                composable(Screen.Settings.route) { SettingsScreen() }
+                composable(Screen.ManualEntry.route) { ManualEntryScreen(navController) }
+            }
         }
     }
 }

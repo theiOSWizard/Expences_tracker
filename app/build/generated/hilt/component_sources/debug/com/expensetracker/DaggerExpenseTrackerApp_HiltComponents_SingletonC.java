@@ -420,27 +420,27 @@ public final class DaggerExpenseTrackerApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_expensetracker_ui_settings_SettingsViewModel = "com.expensetracker.ui.settings.SettingsViewModel";
-
-      static String com_expensetracker_ui_transactions_TransactionsViewModel = "com.expensetracker.ui.transactions.TransactionsViewModel";
-
       static String com_expensetracker_ui_analytics_AnalyticsViewModel = "com.expensetracker.ui.analytics.AnalyticsViewModel";
 
       static String com_expensetracker_ui_manual_ManualEntryViewModel = "com.expensetracker.ui.manual.ManualEntryViewModel";
 
+      static String com_expensetracker_ui_transactions_TransactionsViewModel = "com.expensetracker.ui.transactions.TransactionsViewModel";
+
+      static String com_expensetracker_ui_settings_SettingsViewModel = "com.expensetracker.ui.settings.SettingsViewModel";
+
       static String com_expensetracker_ui_dashboard_DashboardViewModel = "com.expensetracker.ui.dashboard.DashboardViewModel";
-
-      @KeepFieldType
-      SettingsViewModel com_expensetracker_ui_settings_SettingsViewModel2;
-
-      @KeepFieldType
-      TransactionsViewModel com_expensetracker_ui_transactions_TransactionsViewModel2;
 
       @KeepFieldType
       AnalyticsViewModel com_expensetracker_ui_analytics_AnalyticsViewModel2;
 
       @KeepFieldType
       ManualEntryViewModel com_expensetracker_ui_manual_ManualEntryViewModel2;
+
+      @KeepFieldType
+      TransactionsViewModel com_expensetracker_ui_transactions_TransactionsViewModel2;
+
+      @KeepFieldType
+      SettingsViewModel com_expensetracker_ui_settings_SettingsViewModel2;
 
       @KeepFieldType
       DashboardViewModel com_expensetracker_ui_dashboard_DashboardViewModel2;
@@ -498,11 +498,11 @@ public final class DaggerExpenseTrackerApp_HiltComponents_SingletonC {
     private static final class LazyClassKeyProvider {
       static String com_expensetracker_ui_settings_SettingsViewModel = "com.expensetracker.ui.settings.SettingsViewModel";
 
-      static String com_expensetracker_ui_manual_ManualEntryViewModel = "com.expensetracker.ui.manual.ManualEntryViewModel";
+      static String com_expensetracker_ui_transactions_TransactionsViewModel = "com.expensetracker.ui.transactions.TransactionsViewModel";
 
       static String com_expensetracker_ui_analytics_AnalyticsViewModel = "com.expensetracker.ui.analytics.AnalyticsViewModel";
 
-      static String com_expensetracker_ui_transactions_TransactionsViewModel = "com.expensetracker.ui.transactions.TransactionsViewModel";
+      static String com_expensetracker_ui_manual_ManualEntryViewModel = "com.expensetracker.ui.manual.ManualEntryViewModel";
 
       static String com_expensetracker_ui_dashboard_DashboardViewModel = "com.expensetracker.ui.dashboard.DashboardViewModel";
 
@@ -510,13 +510,13 @@ public final class DaggerExpenseTrackerApp_HiltComponents_SingletonC {
       SettingsViewModel com_expensetracker_ui_settings_SettingsViewModel2;
 
       @KeepFieldType
-      ManualEntryViewModel com_expensetracker_ui_manual_ManualEntryViewModel2;
+      TransactionsViewModel com_expensetracker_ui_transactions_TransactionsViewModel2;
 
       @KeepFieldType
       AnalyticsViewModel com_expensetracker_ui_analytics_AnalyticsViewModel2;
 
       @KeepFieldType
-      TransactionsViewModel com_expensetracker_ui_transactions_TransactionsViewModel2;
+      ManualEntryViewModel com_expensetracker_ui_manual_ManualEntryViewModel2;
 
       @KeepFieldType
       DashboardViewModel com_expensetracker_ui_dashboard_DashboardViewModel2;
