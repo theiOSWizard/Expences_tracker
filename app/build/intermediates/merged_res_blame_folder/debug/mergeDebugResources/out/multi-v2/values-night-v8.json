@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.expensetracker.app-mergeDebugResources-66:/values-night-v8/values-night-v8.xml",
+            "map": [
+                {
+                    "source": "/Users/jagadishpaul/.gradle/caches/transforms-4/237564473f9838fcf776c79f4e1c0941/transformed/core-splashscreen-1.0.1/res/values-night-v8/values-night-v8.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "85",
+                        "endOffsets": "136"
+                    }
+                }
+            ]
+        }
+    ]
+}

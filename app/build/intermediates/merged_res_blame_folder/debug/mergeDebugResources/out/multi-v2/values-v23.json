@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.expensetracker.app-mergeDebugResources-66:/values-v23/values-v23.xml",
+            "map": [
+                {
+                    "source": "/Users/jagadishpaul/.gradle/caches/transforms-4/60b65f2b3b2c02084c22377cffd35296/transformed/work-runtime-2.9.0/res/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,121",
+                        "endColumns": "65,62",
+                        "endOffsets": "116,179"
+                    }
+                }
+            ]
+        }
+    ]
+}
